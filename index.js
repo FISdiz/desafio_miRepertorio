@@ -36,3 +36,16 @@ app.delete('/canciones/:id', (req, res) => {
     fs.writeFileSync('./repertorio.json', JSON.stringify(cancionesFiltradas, null, 2));
     res.json('Canción eliminada');
 });
+
+// Requerimiento 3 y 4: PUT - editar una canción por id
+app.put('/canciones/:id', (req, res) => {
+    const id = req.params.id;
+    const cancionEditada = req.body;
+    const canciones = JSON.parse(fs.readFileSync('./repertorio.json', 'utf-8'));
+
+    const index = canciones.findIndex(c => c.id == id);
+    canciones[index] = cancionEditada;
+
+    fs.writeFileSync('./repertorio.json', JSON.stringify(canciones, null, 2));
+    res.json('Canción editada');
+});

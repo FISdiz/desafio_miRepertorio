@@ -18,3 +18,21 @@ app.get('/canciones', (req, res) => {
 });
 
 app.listen(PORT, console.log(`Servidor corriendo en puerto ${PORT}`));
+
+// Requerimiento 3 y 5: POST - agregar una canción
+app.post('/canciones', (req, res) => {
+    const nuevaCancion = req.body;
+    const canciones = JSON.parse(fs.readFileSync('./repertorio.json', 'utf-8'));
+    canciones.push(nuevaCancion);
+    fs.writeFileSync('./repertorio.json', JSON.stringify(canciones, null, 2));
+    res.json('Canción agregada');
+});
+
+// Requerimiento 3 y 4: DELETE - eliminar una canción por id
+app.delete('/canciones/:id', (req, res) => {
+    const id = req.params.id;
+    const canciones = JSON.parse(fs.readFileSync('./repertorio.json', 'utf-8'));
+    const cancionesFiltradas = canciones.filter(c => c.id != id);
+    fs.writeFileSync('./repertorio.json', JSON.stringify(cancionesFiltradas, null, 2));
+    res.json('Canción eliminada');
+});
